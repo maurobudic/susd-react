@@ -12,10 +12,13 @@ Prototip početne stranice prema zelenom Figma dizajnu. React + Vite + obični C
 Preporučeni Node.js 22 LTS ili kompatibilna verzija. Za produkcijski build: `npm run build`.
 
 ## Datoteke
-- `src/App.jsx`: prikaz stranica, filtriranje, sortiranje i demonstracijske prijave.
+- `src/App.jsx`: spaja stranice, zaglavlje, podnožje i prozore; čuva demonstracijske prijave.
+- `src/pages/`: stranice po tabovima – Home, Events, Schedule, MyEvents, Help.
+- `src/components/`: zajednički dijelovi – Header, Hero, EventList, EventCard, Modal, Icon.
+- `src/components/schedule/`: dijelovi koje koristi samo stranica Schedule.
 - `src/index.css`: boje, raspored i responsive dizajn.
-- `src/events.js`: demonstracijski podaci.
-- `src/components/`: Header, Hero, EventCard, Modal, Icon.
+- `src/events.js`, `src/schedule.js`: demonstracijski podaci.
+- `src/text.js`: pomoćna funkcija za pretragu.
 - `public/art/`: originalne vektorske ilustracije sportova.
 
 ## Napomena
