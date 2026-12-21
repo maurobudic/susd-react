@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import Icon from './Icon.jsx';
+import Icon from '../components/Icon.jsx';
 import './Help.css';
 
 const email = import.meta.env.VITE_CONTACT_EMAIL?.trim() || '';
