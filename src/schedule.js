@@ -1,28 +1,38 @@
-// Demonstracijski podaci za raspored; kasnije zamijeniti pozivima na Django REST API.
-// eventId povezuje raspored s događajem iz events.js (naziv, sport, lokacija).
-export const teams = {
-  gripe: {name:'Gripe', short:'MG', color:'#3d6b4f'},
-  spinut: {name:'Spinut', short:'SP', color:'#8f9ea3'},
-  bacvice: {name:'Bačvice', short:'BU', color:'#34548c'},
-  lovret: {name:'Lovret', short:'LF', color:'#a9683a'},
-  sirena: {name:'Sirena', short:'SI', color:'#4f7a87'},
-  poljud: {name:'Poljud', short:'PB', color:'#10251f'},
-  kman: {name:'Kman', short:'KM', color:'#6f5596'},
-  mertojak: {name:'Mertojak', short:'ME', color:'#963f4b'},
+// Demonstracijski odgovori backenda, u istom obliku kao GET /tournaments/{id}/schedule i /standings.
+// Ključ je id događaja iz events.js (u bazi: tournaments). Koriste se dok VITE_API_URL nije postavljen.
+export const demoSchedule = {
+  1: [
+    {id:1, status:'finished', group:'A', home_team:'Gripe', away_team:'Spinut', home_score:4, away_score:1, start_time:'2027-01-16T09:00'},
+    {id:2, status:'finished', group:'A', home_team:'Bačvice', away_team:'Lovret', home_score:2, away_score:2, start_time:'2027-01-16T10:00'},
+    {id:3, status:'in_progress', group:'A', home_team:'Gripe', away_team:'Bačvice', home_score:3, away_score:2, start_time:'2027-01-16T11:30'},
+    {id:4, status:'scheduled', group:'B', home_team:'Sirena', away_team:'Poljud', home_score:null, away_score:null, start_time:'2027-01-16T13:00'},
+    {id:5, status:'scheduled', group:'B', home_team:'Kman', away_team:'Mertojak', home_score:null, away_score:null, start_time:'2027-01-16T14:00'},
+  ],
+  2: [],
+  3: [],
 };
-export const periods = ['8.–15. siječnja', '16.–23. siječnja', '24.–31. siječnja'];
-export const days = [
-  {id:'d1', period:1, label:'Subota, 16. siječnja', today:true, eventId:1, matches:[
-    {id:1, status:'Završeno', group:'Skupina A', home:'gripe', away:'spinut', score:[4,1]},
-    {id:2, status:'Završeno', group:'Skupina A', home:'bacvice', away:'lovret', score:[2,2]},
-    {id:3, status:'Završeno', group:'Skupina A', home:'gripe', away:'bacvice', score:[3,2], highlighted:true},
-    {id:4, time:'13:00', group:'Skupina B', home:'sirena', away:'poljud'},
-    {id:5, time:'14:00', group:'Skupina B', home:'kman', away:'mertojak'},
-  ]},
-  {id:'d2', period:1, label:'Subota, 23. siječnja', eventId:2, matches:[], publishNote:'Raspored se objavljuje 20. siječnja'},
+// Utakmica u tijeku (Gripe – Bačvice) nije uračunata, kao što će je računati i backend.
+export const demoStandings = {
+  1: {
+    A: [
+      {team:'Gripe', played:1, goal_difference:3, points:3},
+      {team:'Bačvice', played:1, goal_difference:0, points:1},
+      {team:'Lovret', played:1, goal_difference:0, points:1},
+      {team:'Spinut', played:1, goal_difference:-3, points:0},
+    ],
+    B: [
+      {team:'Sirena', played:0, goal_difference:0, points:0},
+      {team:'Poljud', played:0, goal_difference:0, points:0},
+      {team:'Kman', played:0, goal_difference:0, points:0},
+      {team:'Mertojak', played:0, goal_difference:0, points:0},
+    ],
+  },
+  2: {},
+  3: {},
+};
+// Razdoblja u filtru; utakmica pripada razdoblju po datumu iz start_time.
+export const periods = [
+  {label:'8.–15. siječnja', from:'2027-01-08', to:'2027-01-15'},
+  {label:'16.–23. siječnja', from:'2027-01-16', to:'2027-01-23'},
+  {label:'24.–31. siječnja', from:'2027-01-24', to:'2027-01-31'},
 ];
-// Redak: [tim, utakmice, pobjede, neriješeno, izgubljeno, gol-razlika, bodovi]
-export const standings = {
-  'Skupina A': [['gripe',1,1,0,0,'+3',3],['bacvice',1,0,1,0,'0',1],['lovret',1,0,1,0,'0',1],['spinut',1,0,0,1,'−3',0]],
-  'Skupina B': [['sirena',0,0,0,0,'0',0],['poljud',0,0,0,0,'0',0],['kman',0,0,0,0,'0',0],['mertojak',0,0,0,0,'0',0]],
-};

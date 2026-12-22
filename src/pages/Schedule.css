@@ -84,7 +84,8 @@
 .rr-standings thead th{width:30px;height:32px;font-size:12px;font-weight:500;color:var(--muted);border-bottom:1.5px solid #6f7d75}
 .rr-standings thead th:nth-child(1){width:26px;text-align:left}
 .rr-standings thead th:nth-child(2){width:auto;text-align:left}
-.rr-standings thead th:nth-child(n+7){width:40px}
+.rr-standings thead th:nth-child(n+4){width:40px}
+.rr-standings .rr-standings-note{margin-top:10px}
 .rr-standings abbr{text-decoration:none}
 .rr-standings tbody tr+tr>*{border-top:1px solid var(--border)}
 .rr-standings tbody td:first-child{text-align:left;color:var(--muted)}
