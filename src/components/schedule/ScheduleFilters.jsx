@@ -16,7 +16,7 @@ export default function ScheduleFilters({filters, events, onChange}) {
     <div className="rr-toolbar">
       <div className="rr-filters" role="group" aria-label="Filtriranje po sportu">{sportFilters.map(s=><button key={s} className={`filter ${sport===s?'selected':''}`} aria-pressed={sport===s} onClick={()=>onChange({sport:s})}>{s}</button>)}</div>
       <div className="rr-controls">
-        <div className="rr-period"><button aria-label="Prethodno razdoblje" disabled={period===0} onClick={()=>onChange({period:period-1})}><Chevron direction="left"/></button><span aria-live="polite">{periods[period]}</span><button aria-label="Sljedeće razdoblje" disabled={period===periods.length-1} onClick={()=>onChange({period:period+1})}><Chevron direction="right"/></button></div>
+        <div className="rr-period"><button aria-label="Prethodno razdoblje" disabled={period===0} onClick={()=>onChange({period:period-1})}><Chevron direction="left"/></button><span aria-live="polite">{periods[period].label}</span><button aria-label="Sljedeće razdoblje" disabled={period===periods.length-1} onClick={()=>onChange({period:period+1})}><Chevron direction="right"/></button></div>
         <label className="rr-event"><span>Događaj</span><select value={eventId} onChange={e=>onChange({eventId:e.target.value})}><option value="all">Svi događaji</option>{events.map(e=><option key={e.id} value={e.id}>{e.title}</option>)}</select><Chevron direction="down"/></label>
       </div>
     </div>
